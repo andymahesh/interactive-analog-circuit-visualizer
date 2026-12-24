@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the PLL (demo page for checking the view)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../fx/kit.css">
+<link rel="stylesheet" href="pll.css">
+<!-- Stand-alone test page for the PLL view. The real page mounts the same view in its own section. Load order matters:
+     three.js, kit, sim, content, scene, circuit modules (any order, any number), app. -->
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: #03090f; overflow-x: clip; }
+  #v-pll { height: 100%; }
+  @media (max-width: 999px) { html, body, #v-pll { height: auto; } }
+</style>
+</head>
+<body>
+<section id="v-pll" aria-label="Inside the PLL"></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../fx/kit.js"></script>
+<script src="sim.js"></script>
+<script src="content.js"></script>
+<script src="scene.js"></script>
+<script src="circuits/cp.js"></script>
+<!-- the other five circuits: a file that is not there yet is skipped, and its block shows a tray of its parts instead -->
+<script src="circuits/pfd.js"></script>
+<script src="circuits/filter.js"></script>
+<script src="circuits/vco.js"></script>
+<script src="circuits/divider.js"></script>
+<script src="circuits/buffer.js"></script>
+<script src="app.js"></script>
+<script>
+  PLLView.mount(document.getElementById('v-pll'));
+  PLLView.show();
+</script>
+</body>
+</html>

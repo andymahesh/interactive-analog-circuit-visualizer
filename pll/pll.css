@@ -1,0 +1,77 @@
+/* pll/pll.css: the "Inside the PLL" view. Everything is scoped under .pv (the section PLLView.mount is given).
+   Dark theme only. The 3D stage carries no text of its own; all words live in .pv-side. */
+.pv { --pv-bg: #03090f; --pv-side: #06131b; --pv-box: #0a1d27; --pv-line: #15323d; --pv-ink: #f4f1e4; --pv-dim: #9db7bd; --pv-ice: #7fe3f0; --pv-cream: #f4f1e4;
+  display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100%; background: var(--pv-bg); color: var(--pv-ink); font: 16px/1.5 Overpass, "Segoe UI", system-ui, sans-serif; color-scheme: dark; }
+.pv[hidden] { display: none; }
+.pv *, .pv *::before { box-sizing: border-box; min-width: 0; }
+.pv h1, .pv h2, .pv h3, .pv p, .pv ul, .pv ol, .pv dl, .pv dd { margin: 0; }
+.pv [hidden] { display: none !important; }
+.pv sub, .pv sup { font-size: 0.72em; line-height: 0; }
+.pv-stage { position: relative; overflow: hidden; min-height: 0; }
+.pv-fail { position: absolute; inset: 40% 24px auto; text-align: center; color: var(--pv-dim); }
+.pv-side { background: var(--pv-side); border-left: 1px solid var(--pv-line); padding: 18px 22px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.pv-side h1 { font-size: 24px; line-height: 1.15; font-weight: 800; }
+.pv-lead, .pv-small, .pv-hint { color: var(--pv-dim); font-size: 14px; }
+.pv-side button { font: inherit; font-weight: 600; font-size: 15px; color: var(--pv-ink); background: #0f2a36; border: 1px solid #1d4350; border-radius: 8px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+.pv-side button:hover { background: #153746; border-color: #2c6272; }
+.pv-side button:focus-visible, .pv-side input:focus-visible, .pv-side summary:focus-visible { outline: 2px solid var(--pv-ice); outline-offset: 2px; }
+.pv-side button[aria-pressed=true] { background: var(--pv-cream); border-color: var(--pv-cream); color: #03090f; }
+.pv-side button.pv-main { background: var(--pv-ice); border-color: var(--pv-ice); color: #03090f; }
+.pv-side button.pv-main:hover { background: #a5eef7; }
+.pv-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-row:empty { display: none; }
+/* lock light: steady ice blue in lock, a slow yellow pulse otherwise (the same meaning as the ring on the chip) */
+.pv-lock { display: grid; grid-template-columns: 14px 1fr; gap: 2px 10px; align-items: center; background: var(--pv-box); border-radius: 10px; padding: 10px 14px; }
+.pv-lock i { width: 12px; height: 12px; border-radius: 50%; background: #ffcb1f; box-shadow: 0 0 10px #ffcb1f; animation: pv-pulse 1.75s ease-in-out infinite; }
+.pv-lock[data-k=locked] i { background: var(--pv-ice); box-shadow: 0 0 10px var(--pv-ice); animation: none; }
+.pv-lock span { grid-column: 2; font-size: 14px; color: var(--pv-dim); }
+@keyframes pv-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .pv-lock i { animation: none; } }
+.pv-tour { display: grid; gap: 10px; justify-items: start; border: 1px solid #1d4350; border-radius: 10px; padding: 12px 14px; }
+.pv-tour.on { border-color: var(--pv-ice); background: var(--pv-box); }
+.pv-count { font-size: 13px; color: var(--pv-dim); }
+.pv-stop { font-size: 18px; line-height: 1.4; border-left: 4px solid; padding-left: 12px; }
+.pv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-side .pv-chips button { min-height: 44px; padding: 4px 11px; font-size: 14px; font-weight: 400; }
+.pv-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-seg button { flex: 1 1 auto; }
+.pv-text { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.pv-text > button { align-self: flex-start; }
+.pv-text h2 { font-size: 28px; line-height: 1.12; font-weight: 800; }
+.pv-tag { font-size: 13px; color: var(--pv-dim); }
+.pv-one { font-size: 18px; line-height: 1.4; }
+.pv-like { color: var(--pv-dim); }
+.pv-like b, .pv-say b { display: block; font-size: 13px; color: var(--pv-ink); }
+.pv-say { background: var(--pv-box); border-radius: 10px; padding: 10px 14px; }
+.pv-dev { background: var(--pv-cream); color: #03090f; border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; }
+.pv-dev h3 { font-size: 18px; font-weight: 800; }
+.pv-dev b { display: block; font-size: 13px; }
+.pv details { border-top: 1px solid var(--pv-line); }
+.pv summary { cursor: pointer; font-weight: 600; padding: 11px 0; min-height: 44px; }
+.pv details > :not(summary) { margin-bottom: 12px; }
+.pv details ol, .pv details ul { padding-left: 22px; }
+.pv details li { margin-bottom: 6px; }
+.pv-qa summary { font-weight: 400; } .pv-qa[open] summary { font-weight: 600; }
+.pv-qa p { padding-left: 12px; border-left: 3px solid var(--pv-ice); }
+.pv-key { background: var(--pv-box); border-radius: 8px; padding: 10px 14px; }
+.pv-formula { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+.pv-box { display: grid; gap: 10px; background: #071821; border: 1px solid var(--pv-line); border-radius: 12px; padding: 14px; }
+.pv-box h2 { font-size: 19px; font-weight: 800; }
+.pv-ctl { display: grid; gap: 6px; justify-items: start; padding-bottom: 12px; border-bottom: 1px solid var(--pv-line); margin-bottom: 12px; }
+.pv-ctl label, .pv-ctl input, .pv-ctl .pv-seg, .pv-ctl details, .pv-ends { width: 100%; }
+.pv-ctl output { color: var(--pv-dim); }
+.pv input[type=range] { height: 44px; margin: 0; accent-color: var(--pv-ice); }
+.pv-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--pv-dim); margin-top: -8px; }
+.pv-scope { display: block; width: 100%; height: 132px; background: var(--pv-bg); border-radius: 8px; }
+.pv-traces { display: grid; gap: 8px; }
+.pv-traces p { font-size: 14px; } .pv-traces span { color: var(--pv-dim); }
+.pv-traces canvas { display: block; width: 100%; height: 54px; background: var(--pv-bg); border-radius: 8px; }
+.pv-key-list { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
+.pv-key-list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; margin: 0 !important; font-size: 15px; }
+.pv-key-list i { height: 8px; border-radius: 4px; margin-top: 8px; }
+.pv dt { font-weight: 600; margin-top: 8px; } .pv dd { color: var(--pv-dim); font-size: 15px; }
+@media (max-width: 999px) {
+  .pv { display: block; height: auto; }
+  .pv-stage { height: min(54vh, 460px); min-height: 320px; position: sticky; top: var(--pv-top, 0px); z-index: 2; border-bottom: 1px solid var(--pv-line); }
+  .pv-side { border-left: 0; padding: 16px 16px 28px; overflow: visible; }
+}

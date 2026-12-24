@@ -1,0 +1,26 @@
+/* tia/tia.css: the few things the "Inside the TIA" view adds to the PLL view's panel styles (pll/pll.css, class pv). */
+#tabs { overflow-x: auto; scrollbar-width: none; }
+.tv-ro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tv-ro > div { display: grid; gap: 2px; background: var(--pv-box); border-radius: 10px; padding: 10px 12px; border-left: 3px solid var(--pv-line); min-width: 0; }
+.tv-ro > div[data-ok="1"] { border-left-color: var(--pv-ice); }
+.tv-ro > div[data-ok="0"] { border-left-color: #ffcb1f; }
+.tv-ro span { font-size: 13px; color: var(--pv-dim); }
+.tv-ro b { font-size: 21px; font-weight: 800; color: var(--pv-cream); }
+.tv-ro small { font-size: 12.5px; line-height: 1.35; color: var(--pv-dim); }
+.tv-ro > div[data-ok="0"] small { color: #ffcb1f; }
+.tv-checks { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 13.5px; color: #ffcb1f; }
+.tv-checks:empty { display: none; }
+.tv .pv-traces canvas { height: 84px; }
+.tv-cmpbox { display: grid; gap: 10px; }
+.tv table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; table-layout: fixed; }
+.tv th, .tv td { text-align: left; vertical-align: top; padding: 6px 8px; overflow-wrap: anywhere; }
+.tv-live th:first-child { font-weight: 400; color: var(--pv-dim); width: 44%; }
+.tv-live tr + tr { border-top: 1px solid var(--pv-line); }
+.tv-live td { font-weight: 600; color: var(--pv-cream); }
+.tv-cmp .tv-row th { padding-top: 12px; border-top: 1px solid var(--pv-line); }
+.tv-cmp .tv-row span { font-weight: 400; font-size: 12.5px; color: var(--pv-dim); }
+.tv-cmp td { color: var(--pv-dim); }
+.tv-cmp td[data-edge] { color: var(--pv-ink); box-shadow: inset 2px 0 0 var(--pv-ice); }
+.tv-dc table { font-size: 13px; }
+.tv-dc th, .tv-dc td { padding: 5px 4px; }
+.tv-dc tr + tr { border-top: 1px solid var(--pv-line); }

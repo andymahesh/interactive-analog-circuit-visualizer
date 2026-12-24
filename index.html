@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light link and PLL in 3D</title>
+<meta name="claude:search" content="Interactive 3D explainer of a high-speed optical link and its clock, in four views. The link follows 1s and 0s through seven blocks: PLL, micro-ring, photodiode, TIA, equalizer, latch and CDR. Inside the PLL runs a live charge-pump PLL you can lock, kick or break, and opens every block down to its transistors. Inside the TIA compares two transimpedance amplifiers, shunt feedback and open loop with a common-gate input, with live gain, bandwidth, noise and power, and opens each block down to its transistors. How small is it zooms from a fingernail to silicon atoms to show the true size of chips, inductors, transistors and fins. Includes a guided tour and interview questions with answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="fx/kit.css">
+<link rel="stylesheet" href="pll/pll.css">
+<link rel="stylesheet" href="tia/tia.css">
+<link rel="stylesheet" href="scale/scale.css">
+<link rel="stylesheet" href="style.css">
+<!-- deferred: the page paints first, then these run in this order. A script that fails to load does not stop the ones after it. -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="fx/kit.js"></script>
+<script defer src="model.js"></script>
+<script defer src="steps.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="pll/sim.js"></script>
+<script defer src="pll/content.js"></script>
+<script defer src="pll/scene.js"></script>
+<script defer src="pll/circuits/cp.js"></script>
+<script defer src="pll/circuits/pfd.js"></script>
+<script defer src="pll/circuits/filter.js"></script>
+<script defer src="pll/circuits/vco.js"></script>
+<script defer src="pll/circuits/divider.js"></script>
+<script defer src="pll/circuits/buffer.js"></script>
+<script defer src="pll/app.js"></script>
+<script defer src="tia/model.js"></script>
+<script defer src="tia/content.js"></script>
+<script defer src="tia/scene.js"></script>
+<script defer src="tia/circuits/pd.js"></script>
+<script defer src="tia/circuits/sf.js"></script>
+<script defer src="tia/circuits/cg.js"></script>
+<script defer src="tia/circuits/bias.js"></script>
+<script defer src="tia/circuits/dp.js"></script>
+<script defer src="tia/circuits/fol.js"></script>
+<script defer src="tia/app.js"></script>
+<script defer src="scale/data.js"></script>
+<script defer src="scale/scale.js"></script>
+<script defer src="app.js"></script>
+<script defer src="shell.js"></script>
+</head>
+<body>
+<nav id="tabs" aria-label="Views">
+  <a href="#link" aria-current="page">The link</a>
+  <a href="#pll">Inside the PLL</a>
+  <a href="#tia">Inside the TIA</a>
+  <a href="#scale">How small is it</a>
+</nav>
+<main>
+<section id="v-link" class="view" aria-label="The link">
+  <div id="stage">
+    <canvas id="c" aria-label="Animated 3D link. Drag to turn it."></canvas>
+    <div id="labels"></div>
+    <p id="fail" hidden>The 3D view could not start in this browser. The steps and sliders still work.</p>
+    <div id="cam" class="fx-cam">
+      <button id="play" type="button">Pause</button>
+      <button id="ride" type="button">Ride with a bit</button>
+      <button id="slow" type="button" aria-pressed="false">Slower</button>
+      <button id="names" type="button" aria-pressed="false">Part names</button>
+      <button id="zin" type="button" aria-label="Zoom in">+</button>
+      <button id="zout" type="button" aria-label="Zoom out">&minus;</button>
+    </div>
+  </div>
+  <aside>
+    <header><h1>Follow a bit through a light link</h1><p id="key"><span><i class="el"></i>electricity</span><span><i class="li"></i>light</span><span><i class="ck"></i>clock and timing</span><span><i class="bd"></i>wrong bit</span></p></header>
+    <nav id="steps" aria-label="Blocks"></nav>
+    <p id="live"></p>
+    <div id="text" aria-live="polite"></div>
+    <div id="knob"><label for="s" id="sl"></label><input id="s" type="range"><div id="ends"><span></span><span></span></div></div>
+    <div id="more"></div>
+    <div id="score">
+      <div id="rows"><b>Sent</b><div id="sent"></div><b>Got</b><div id="got"></div></div>
+      <p><strong id="wrong">0</strong> <span id="wtext"></span></p>
+      <button id="reset" type="button">Reset all sliders</button>
+    </div>
+    <div id="move"><button id="prev" type="button">Back</button><button id="next" type="button">Next block</button></div>
+    <p id="note">Slowed down enormously: at 32 billion bits per second, one bit lasts 31 trillionths of a second. This is a simplified model. The shapes and the cause and effect are right, but the sizes are exaggerated, so don't quote numbers from here.</p>
+  </aside>
+</section>
+<section id="v-pll" class="view" aria-label="Inside the PLL" hidden></section>
+<section id="v-tia" class="view" aria-label="Inside the TIA" hidden></section>
+<section id="v-scale" class="view" aria-label="How small is it" hidden></section>
+</main>
+</body>
+</html>

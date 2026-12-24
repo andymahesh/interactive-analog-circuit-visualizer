@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How small is it (demo page for the size view)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="scale.css">
+<!-- Stand-alone test page for scale/scale.js. The real page mounts the same view in its own section with id "v-scale". -->
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: #03090f; overflow-x: clip; }
+  #v-scale { height: 100%; }
+  @media (max-width: 999px) { html, body, #v-scale { height: auto; } }
+</style>
+</head>
+<body>
+<section id="v-scale" aria-label="How small is it"></section>
+<script src="data.js"></script>
+<script src="scale.js"></script>
+<script>
+  ScaleView.mount(document.getElementById('v-scale'));
+  ScaleView.show();
+</script>
+</body>
+</html>

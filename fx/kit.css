@@ -1,0 +1,37 @@
+/* fx/kit.css: the parts of the 3D kit that live in the page. Dark theme only. See fx/KIT.md. */
+
+/* the canvas a stage draws on (FX.stage adds this class). Its parent must be positioned and sized. */
+.fx-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; outline: none; }
+.fx-canvas:active { cursor: grabbing; }
+.fx-canvas:focus-visible { outline: 2px solid #7fe3f0; outline-offset: -2px; }
+
+/* label layer laid over the canvas (FX.labels adds this class). Labels are moved with transforms by the kit. */
+.fx-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fx-labels > button {
+  position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: auto; will-change: transform;
+  box-sizing: border-box; min-width: 0; min-height: 30px; margin: 0; padding: 3px 11px; white-space: nowrap; cursor: pointer;
+  font: 600 14px/1.5 Overpass, "Segoe UI", system-ui, sans-serif; letter-spacing: 0.01em; color: #dff3f6;
+  background: rgba(5, 20, 28, 0.82); border: 1px solid rgba(127, 227, 240, 0.32); border-radius: 6px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.fx-labels > button:hover { border-color: rgba(127, 227, 240, 0.8); background: rgba(9, 34, 46, 0.92); }
+.fx-labels > button:focus-visible { outline: 2px solid #7fe3f0; outline-offset: 2px; }
+.fx-labels > button.on { color: #03090f; background: #f4f1e4; border-color: #f4f1e4; }
+/* on a small canvas (under 560 px wide) labels shrink a little; the kit sets fx-small */
+.fx-labels.fx-small > button { padding: 3px 8px; font-size: 12.5px; }
+/* part names: shown only for the hovered or selected part */
+.fx-labels > .fx-pill { padding: 2px 10px; font-weight: 400; font-size: 13px; border-radius: 15px; border-color: rgba(244, 241, 228, 0.7); background: rgba(3, 9, 15, 0.88); }
+.fx-labels > .fx-pill.on { font-weight: 600; }
+
+/* the small row of camera buttons at the bottom of a 3D view */
+.fx-cam { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.fx-cam > button {
+  pointer-events: auto; box-sizing: border-box; min-width: 44px; min-height: 44px; margin: 0; padding: 6px 14px; cursor: pointer;
+  font: 600 15px/1.2 Overpass, "Segoe UI", system-ui, sans-serif; color: #dff3f6;
+  background: rgba(8, 30, 40, 0.78); border: 1px solid rgba(127, 227, 240, 0.22); border-radius: 8px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.fx-cam > button:hover { background: rgba(14, 48, 62, 0.9); border-color: rgba(127, 227, 240, 0.55); }
+.fx-cam > button:focus-visible { outline: 2px solid #7fe3f0; outline-offset: 2px; }
+.fx-cam > button[aria-pressed=true] { color: #03090f; background: #f4f1e4; border-color: #f4f1e4; }
+@media (max-width: 999px) { .fx-cam { left: 10px; right: 10px; bottom: 10px; gap: 6px; } .fx-cam > button { padding: 6px 11px; font-size: 14px; } }
