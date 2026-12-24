@@ -63,3 +63,7 @@ It loads three.js r128 from a CDN, so it needs an internet connection. `DIST.md`
 ## Credits
 
 Designed and directed by Anirudh Devarakonda. Built with Claude (Anthropic).
+
+## License
+
+MIT. See `LICENSE`.
