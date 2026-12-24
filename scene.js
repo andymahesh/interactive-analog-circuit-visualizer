@@ -85,13 +85,23 @@ const Scene3D = (() => {
       lines(s, PAL.edge, 0.7, 0.025); return lines(t, C.sig, 0.75, 0.035);
     }
 
+    function mux(x, z, flip) {                                                       // serializer / deserializer: the multiplexer trapezoid; wide side = many slow wires
+      const a = flip ? 0.32 : 0.8, b = flip ? 0.8 : 0.32, h = 0.62, w = 0.3, sh = new THREE.Shape(); sh.moveTo(-w, -a); sh.lineTo(w, -b); sh.lineTo(w, b); sh.lineTo(-w, a); sh.closePath();
+      const o = put(new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }), glass, x, 0.02, z); o.rotation.x = -Math.PI / 2;
+      const c = [[x - w, z - a], [x + w, z - b], [x + w, z + b], [x - w, z + a]], s = [], t = [];
+      for (let i = 0; i < 4; i++) { const p = c[i], q = c[(i + 1) % 4]; t.push(p[0], h + 0.02, p[1], q[0], h + 0.02, q[1]); s.push(p[0], 0.03, p[1], q[0], 0.03, q[1], p[0], 0.03, p[1], p[0], h, p[1]); }
+      lines(s, PAL.edge, 0.7, 0.025); const xs = flip ? [x + w, x + w + 0.5] : [x - w - 0.5, x - w];
+      for (const dz of [-0.6, -0.2, 0.2, 0.6]) trace([[xs[0], z + dz], [xs[1], z + dz]]).setLevel(0.45);
+      return lines(t, C.sig, 0.75, 0.035);
+    }
+
     // ---- sending chip
     P = gA; parts.chipA = chip(-15.5, -2.3, -1);
     const can = cyl(0.24, 0.85, metal, -12.7, 0.3, -3.4, true); can.scale.z = 1.3; box(1.1, 0.08, 0.8, dark, -12.7, 0.05, -3.4);
     trace([[-12.2, -3.4], [-11.5, -3.4]]).setLevel(0.6);
     parts.pll = clock(-10.5, -3.4); trace([[-10.5, -2.5], [-10.5, -0.7]]);
     parts.pllLine = wave(-2.45, -0.7, -10.5, 'z', C.clock, 0.06);
-    trace([[-15.2, 0], [-11, 0]]); parts.drv = prism(-10.45, 0, 0.8, 0.62, 0.72); trace([[-9.7, 0.1], [-7.1, 0.1]]);
+    trace([[-14.3, 0], [-11, 0]]); parts.ser = mux(-14.6, 0, false); trace([[-10.5, -1.3], [-14.6, -1.3], [-14.6, -0.6]]).setLevel(0.5); parts.drv = prism(-10.45, 0, 0.8, 0.62, 0.72); trace([[-9.7, 0.1], [-7.1, 0.1]]);
     parts.tx = wave(-9.7, -7.2, 0.1, 'x', C.sig);
     box(1.9, 0.12, 1, dark, -10.85, 0.08, 2.05); cyl(0.34, 1.3, clear, -10.85, 0.55, 2.05, true); cyl(0.13, 1.1, FX.mat.glow(C.light, 0.75), -10.85, 0.55, 2.05, true);
     for (const x of [-11.5, -11.15, -10.8, -10.45]) cyl(0.43, 0.07, metal, x, 0.55, 2.05, true); cyl(0.3, 0.12, metal, -10.15, 0.55, 2.05, true);
@@ -140,7 +150,7 @@ const Scene3D = (() => {
     const sm = { 0: sign('0', '#08222c', '#5f97a2', '#cfe3e6'), 1: sign('1', '#2b3638', '#f4f1e4', '#f4f1e4'), b0: sign('0', '#d9a900', '#ffcb1f', '#1a1200'), b1: sign('1', '#d9a900', '#ffcb1f', '#1a1200') };
     parts.sm = {}; for (const k in sm) parts.sm[k] = spr(sm[k]);
     parts.sign = sprite(parts.sm[0], 1.1); parts.sign.position.set(13.2, 3.7, 0);
-    parts.cdr = clock(13.2, 3.4); trace([[13.2, 2.5], [13.2, 1.1]]); trace([[13.4, 0], [17.3, 0]]);
+    parts.cdr = clock(13.2, 3.4); trace([[13.2, 2.5], [13.2, 1.1]]); trace([[13.4, 0], [16.3, 0]]); parts.des = mux(16.6, 0, true); trace([[13.2, 1.6], [16.6, 1.6], [16.6, 0.6]]).setLevel(0.5);
     parts.cdrLine = wave(2.45, 1.2, 13.2, 'z', C.clock, 0.06);
     parts.pegs = new THREE.Group(); gB.add(parts.pegs); P = parts.pegs;
     const hit = new THREE.BoxGeometry(0.28, 2.4, 0.15);
@@ -215,8 +225,8 @@ const Scene3D = (() => {
     parts.frame.setColor(bad ? FX.PAL.bad : FX.PAL.ref); parts.frame.set(bad ? 1 : 0.35 + 0.5 * fresh);
     parts.sign.material = parts.sm[key(n0)]; parts.sign.scale.setScalar((bad ? 1.3 : 1.05) + 0.25 * fresh);
     const cube = (m, x, k, on) => { m.g.visible = on; if (!on) return; m.g.position.x = x; m.s.material = parts.sm[k]; const b = k[0] === 'b'; m.e.setColor(b ? FX.PAL.bad : k === '1' ? FX.PAL.vco : FX.PAL.edge); m.e.set(b ? 1 : k === '1' ? 0.75 : 0.5); m.s.scale.setScalar(b ? 0.62 : 0.52); };
-    const nb = Math.floor(T - delay(-11.4)); parts.in.forEach((m, i) => { const n = nb + 1 + i, x = X0 + (T - n - 0.5) * UB; cube(m, x, '' + Link.bit(n), x > X0 + 0.35 && x < -11.4 && parts.fa.v > 0.5); });
-    parts.out.forEach((m, i) => { const n = n0 - i, x = 13.9 + (tl - phase - n) * UB; cube(m, x, key(n), x < 17.2 && parts.fb.v > 0.5); });
+    const nb = Math.floor(T - delay(-11.4)); parts.in.forEach((m, i) => { const n = nb + 1 + i, x = X0 + (T - n - 0.5) * UB; cube(m, x, '' + Link.bit(n), x > -14.0 && x < -11.4 && parts.fa.v > 0.5); });
+    parts.out.forEach((m, i) => { const n = n0 - i, x = 13.9 + (tl - phase - n) * UB; cube(m, x, key(n), x < 16.0 && parts.fb.v > 0.5); });
     // Numerals: in the overview and along the fiber every fourth bit is numbered, so you can follow it all the way.
     // With one block in view, each bit passing through that block is numbered.
     let k = 0; const nk = cur ? 0.026 * st.cam.dist : 0.7, near = (lo, hi) => cur && FOCUS[cur][0] < hi && FOCUS[cur][1] > lo;
@@ -235,7 +245,7 @@ const Scene3D = (() => {
   }
 
   /* What each view frames, in chip coordinates: x from, x to, height, z from, z to. */
-  const FOCUS = [null, [-13.3, -8.6, 2.4, -4.4, 0.4], [-11.6, -2.6, 1.5, -0.6, 2.8], [1, 5.6, 1.8, -1, 1], [4, 9, 2.6, -1, 1], [7.4, 13.4, 2.6, -1, 1], [10.4, 17, 4.2, -1.1, 1.1], [10.3, 15.2, 4, -1, 4.4]];
+  const FOCUS = [null, [-13.3, -8.6, 2.4, -4.4, 0.4], [-15.3, -2.6, 1.5, -1.4, 2.8], [1, 5.6, 1.8, -1, 1], [4, 9, 2.6, -1, 1], [7.4, 13.4, 2.6, -1, 1], [10.4, 17.5, 4.2, -1.1, 1.7], [10.3, 15.2, 4, -1, 4.4]];
   const YAW = [0.2, 0.25, 0.25, -0.5, 0.25, -0.15, 0.3, 0.75], PITCH = [0.86, 0.6, 0.62, 0.42, 0.4, 0.45, 0.72, 0.8];
   const corners = i => { const f = FOCUS[i], o = off(f[0]), out = []; for (const x of [f[0], f[1]]) for (const y of [0, f[2]]) for (const z of [f[3], f[4]]) out.push([x + o[0], y, z + o[1]]); return out; };
   const EDGE = [[-6.6, 0, -10], [6.6, 0, -10], [-1.6, 2.2, -8.6], [-8.3, 0, 9.8], [8.3, 0, 9.8], [3.9, 4.4, 5], [10.8, 0.5, -0.9], [-11.6, 0.6, 3.3]];
